@@ -1,0 +1,26 @@
+name: crosssig
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./data/runs:/app/data/runs
+      - ./rtl:/app/rtl
+      - ./tb:/app/tb
+      - ./scripts:/app/scripts
+      - ./harness:/app/harness
+      - ./data/scenarios:/app/data/scenarios
+      - ./configs:/app/configs
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    depends_on:
+      - api
